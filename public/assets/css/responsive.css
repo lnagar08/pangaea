@@ -1,0 +1,226 @@
+@media all and (min-width: 320px) and (max-width: 991px) {
+button.navbar-toggler {
+    padding: 0px !important;
+    position: relative;
+    box-shadow: none !important;
+    outline: none !important;
+}
+button.navbar-toggler span.navbar-toggler-icon {
+    background: none !important;
+    position: relative;
+    border-top: 2px solid #404042;
+    height: 22px !important;
+}
+button.navbar-toggler span.navbar-toggler-icon::before {
+    content: "";
+    position: absolute;  
+    left: 0px;
+    bottom: 0px;
+    width: 100%;
+    height: 2px;  
+    background: #404042;
+}
+button.navbar-toggler span.navbar-toggler-icon::after {
+    content: "";
+    position: absolute;
+    left: 0px;
+    top: 8px;
+    width: 100%;
+    height: 2px;
+    background: #404042;
+}
+ul.navbar-nav.ms-auto {
+    margin-top: 20px;
+}
+.header-sec nav.navbar .navbar-nav li.nav-item a.nav-link {
+    padding: 9px 0px;
+    margin-top: 14px;
+}
+.header-sec nav.navbar .navbar-brand {
+    width: 207px;
+}
+}
+
+/*320-991*/
+
+
+@media all and (min-width: 320px) and (max-width: 767px) {
+.formheading h1 {
+    font-size: 26px;
+    margin-bottom: 40px;
+}
+#progressbar {
+    margin-bottom: 30px;
+}
+#progressbar li {
+    font-size: 12px;
+    word-break: break-all;
+}
+#progressbar li:before {
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    font-size: 16px;
+}
+#progressbar li:after {
+    top: 20px;
+}
+#msform fieldset {
+    border-radius: 10px;
+    padding: 20px;
+}
+h3.fieldset-heading {
+    font-size: 15px;
+}
+.stone-pattern ul li {
+    width: 50%;
+}
+.stone-pattern .checklabel {
+    padding: 8px;
+    font-size: 11px;
+}
+.stone-pattern .checklabel strong {
+    padding: 8px 0px 0px 0px;
+}
+#msform .action-button {
+    font-size: 14px;
+    padding: 10px 25px 7px;
+    min-height: auto;
+    min-width: auto;
+}
+#msform .action-button-previous {
+    font-size: 14px;
+    padding: 10px 25px 7px;
+    min-height: auto;
+    min-width: auto;
+}
+.copyright {
+    text-align: center;
+}
+.copyright p {
+    margin: 0px 0px 10px 0px;
+}
+footer.footer ul.footerlink {
+    text-align: center;
+}
+footer.footer ul.footerlink li {
+    margin-left: 10px;
+    margin-right: 10px;
+}
+.stone-pattern.stoneheight .checklabel strong {
+    padding: 0px 0px;
+}
+.modaldesign .modal-header h4.modal-title {
+    font-size: 18px;
+    padding-left: 5px;
+}
+.measure-design {
+    padding: 5px;
+}
+.form-design .form-group label {
+    font-size: 14px;
+}
+.form-design .form-group .form-control {
+    min-height: 44px;
+    padding: 6px 12px 4px;
+    font-size: 14px;
+}
+.resetbtn.addbtn {
+    margin-top: 5px;
+}
+.resetbtn.deletebtn {
+    margin-top: 5px;
+}
+#msform .action-button.add-another {
+    float: left;
+}
+h3.fieldset-heading.subheading {
+    font-size: 14px;
+}
+.stone-pattern.stonesgap .checklabel strong {
+    padding: 0px 0px;
+}
+.stone-pattern.cornerstones .checklabel strong {
+    padding: 0px 0px;
+}
+.stone-pattern.wastefactor .checklabel strong {
+    padding: 0px 0px;
+}
+.thanksbox h4 a {
+    font-size: 14px;
+    word-break: break-all;
+    line-height: 19px;
+    margin-top: 6px;
+}
+.reviewdiv h4 {
+    font-size: 14px;
+}
+.reviewimg strong {
+    padding: 12px 12px;
+    font-size: 13px;
+    min-width: 160px;
+    text-align: center;
+}
+.reviewdiv ul {
+    margin: 0px 0px 20px 0px;
+}
+.adminbg-w {
+    padding: 30px;
+    margin: 0px 20px;
+}
+ul.footernav li a {
+    font-size: 14px;
+}
+ul.footernav li {
+    padding: 5px 11px;
+}
+.stone-pattern .checklabel p {
+    font-size: 12px;
+}
+.thanksboxbtn .btn.btn-info {
+    font-size: 11px;
+    padding: 12px 21px 10px;
+}
+.stone-pattern.stoneheight li {
+    width: 100%;
+}
+.stone-pattern.stoneheight li input[type="number"] {
+    padding: 5px 8px;
+    font-size: 12px;
+}
+}
+
+/*320-767*/
+
+@media all and (min-width: 768px) and (max-width: 991px) {
+
+}
+
+/*768-991*/
+
+@media all and (min-width: 992px) and (max-width: 1024px) {
+
+}
+
+/*992-1024*/
+
+@media all and (min-width: 768px) and (max-width: 1024px) {
+ul.footernav li a {
+    font-size: 13px;
+}
+}
+
+/*768-1024*/
+
+@media all and (min-width: 1025px) and (max-width: 1199px) {
+
+}
+
+/*1025-1199*/
+
+@media all and (min-width: 1200px) and (max-width: 1280px) {
+
+}
+
+/*1200-1280*/
+
