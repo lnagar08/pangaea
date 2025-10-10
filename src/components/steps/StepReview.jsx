@@ -46,7 +46,7 @@ export default function StepReview({ data, onPrev }) {
       .catch(e => {
         alert(e);
       });
-      //console.log(selectedSizes);
+      
     }, []);
     
 
