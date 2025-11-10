@@ -57,11 +57,12 @@ export default function StepReview({ data, onPrev }) {
   const handlePostWallData = (enquiryID) => {
     
     walls.map((wall) =>{
+      
       const wallArr = {
         'enquiryid': enquiryID,
         'length': wall.length,
         'height': wall.height,
-        'corner': wall.hasCorner ? wall.corner : 0
+        'corner': wall.hasCorner ? wall.corners : 0
       }
       wallsService.create(wallArr)
       .then(res => {

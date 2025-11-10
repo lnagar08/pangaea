@@ -5,6 +5,9 @@ module.exports = (sequelize, Sequelize) => {
     },
     file: {
       type: Sequelize.STRING
+    },
+    type: {
+      type: Sequelize.NUMBER
     }
   },{
     timestamps: false    

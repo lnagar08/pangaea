@@ -1,3 +1,5 @@
+import 'react-tooltip/dist/react-tooltip.css';
+import { Tooltip } from 'react-tooltip';
 
 const sizesStone = [
   { id: 1, label: '2" x 24"', area: 2, bundle: 2, pcs: 6, splitface_bundles: 80, textured_bundles: 100, splitface_sqft: 160, textured_sqft: 200 },
@@ -14,7 +16,19 @@ const sizesStone = [
 
 export default function Size(stoneSize){
 
-    //console.log(stoneSize.crate);
+   function MyComponent() {
+        return (
+            <>
+            <img src="assets/images/white-question.svg" className="img-fluid bundle-flat-info" alt=""
+                data-tooltip-id="my-tooltip"
+                data-tooltip-html="A bundle is a pack of stone<br />veneers that will cover an<br />area, and varies depending<br />on the stone height(s) you<br/ > have chosen."
+                data-tooltip-place="top"
+                style={{width:"16px", cursor:"pointer"}}
+            />
+            <Tooltip id="my-tooltip" style={{textAlign:"center"}} />
+            </>
+        );
+    }
     const isDecimal = (value) => {
         return typeof value === 'number' && !Number.isInteger(value) && Number.isFinite(value);
     };
@@ -22,7 +36,7 @@ export default function Size(stoneSize){
     const selectedSizes = sizesStone.filter(row => stoneSize.pattern.sizes.includes(row.id));
     
     let sizes = [];
-    let footerArea = 0, footerBundle = 0, footerPcs = 0, footerCrate = 0, totalBundle = 0, totalPcs = 0;
+    let footerArea = 0, footerBundle = 0, totalBundle = 0;
 
     selectedSizes.map((size) => {
         let percentage = stoneSize.pattern.percentages[size.id];
@@ -30,13 +44,8 @@ export default function Size(stoneSize){
         sizeArea = Number(sizeArea.toFixed(2), 10);
 
         let sizeBundle = size.bundle;
-        let sizePcs = size.pcs;
-        let crate = 0;
-        if(stoneSize.crate === 'textured'){
-            crate = size.textured_sqft;
-        }
+        
         if(stoneSize.crate === 'splitface'){
-            crate = size.splitface_sqft;
             if(stoneSize.color === 4){
                 if(size.area === 2){
                     sizeBundle = 1.5;
@@ -44,44 +53,29 @@ export default function Size(stoneSize){
                 if(size.area === 4 || size.area === 6 || size.area === 8){
                     sizeBundle = 3;
                 }
-                if(size.area === 10){
-                    sizePcs = 4;
-                }
-                crate = 180;
             }
         }
         
         if(stoneSize.type === 'm'){
             sizeBundle = sizeBundle / 10.764;
-            crate = crate / 10.764;
+            sizeBundle = sizeBundle.toFixed(3);
         }
-
+        console.log(sizeBundle / 10.764);
         totalBundle = sizeArea / sizeBundle;
         
         if(isDecimal(totalBundle)){
             totalBundle = Math.trunc(totalBundle) + 1;
         }
 
-        totalPcs = totalBundle * sizePcs;
-        
-        let totalCrate = 0;
-        if(sizeArea >= crate){
-            totalCrate = Math.trunc(sizeArea / crate);
-        }
-
         let newSize = {
             'label': size.label,
             'area': sizeArea,
             'bundle': totalBundle,
-            'pcs': totalPcs,
-            'crate': totalCrate
         };
         sizes.push(newSize);
 
         footerArea += sizeArea;
         footerBundle += totalBundle;
-        footerPcs += totalPcs;
-        footerCrate += totalCrate;
     })
     
     
@@ -92,9 +86,7 @@ export default function Size(stoneSize){
                 <tr>
                     <th>Size</th>
                     <th>Area (sq<span className="imperial-text">{stoneSize.type}</span>)</th>
-                    <th>Bundles</th>
-                    <th>Pieces</th>
-                    <th>{stoneSize.crate} Crates</th>
+                    <th>Bundles Required <MyComponent /></th>
                 </tr>
                 </thead>
                 <tbody>
@@ -104,8 +96,6 @@ export default function Size(stoneSize){
                             <td>{size.label}</td>
                             <td>{size.area}</td>
                             <td>{size.bundle}</td>
-                            <td>{size.pcs}</td>
-                            <td>{size.crate}</td>
                         </tr>
                         );
                         
@@ -115,8 +105,6 @@ export default function Size(stoneSize){
                         <td>Total</td>
                         <td>{footerArea}</td>
                         <td>{footerBundle}</td>
-                        <td>{footerPcs}</td>
-                        <td>{footerCrate}</td>
                     </tr>
                 </tbody>
             </table>

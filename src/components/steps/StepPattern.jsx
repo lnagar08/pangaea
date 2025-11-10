@@ -75,7 +75,7 @@ export default function StepPattern({ patternArr, sizeArr, color, pattern, onCha
                 type="radio"
                 name="pattern"
                 className="form-field" 
-                checked={selectedPattern === p.id}
+                checked={selectedPattern == p.type}
                 onChange={() => {
                   setSelectedPattern(p.id);
                   setSelectedSizes([]);
@@ -83,11 +83,11 @@ export default function StepPattern({ patternArr, sizeArr, color, pattern, onCha
                 }}
               />
               <img src={p.file} alt={p.label} className="img-fluid" />
-              <strong>Pattern with {p.id} Stone Size{p.id > 1 && 's'}</strong>
+              <strong>Pattern with {p.type} Stone Size{p.id > 1 && 's'}</strong>
             </label>
-            {selectedPattern === p.id && (
+            {selectedPattern == p.type && (
               <div className="stone-pattern stoneheight">
-             
+             <h6>Select {selectedPattern} Sizes:</h6>
               <ul className="stoneheight">
                 {sizeArr
                   .filter(s => color != 4 && s.type === 'all' || color === 4 && s.type === 'chinook')
@@ -167,12 +167,13 @@ export default function StepPattern({ patternArr, sizeArr, color, pattern, onCha
               ></div>
           </div>
           {sum !== 100 &&<p className="text-danger">Must equal 100%</p>}
+          
       </div>
       <button
         disabled={
           !selectedPattern ||
           selectedSizes.length !== selectedPattern ||
-          sum !== 100
+          sum !== 100 || Object.keys(percentages).length !== selectedPattern
         }
         onClick={onNext}
         className="measurement-next action-button"

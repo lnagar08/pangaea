@@ -5,5 +5,9 @@ module.exports = app => {
 
   router.post("/", enquiry.create);
 
-  app.use("/api/enquiry", router);
+  router.get("/admin", enquiry.findAll);
+
+  router.get("/admin/:id", enquiry.getWalls);
+
+  app.use("/api/enquiries", router);
 };
