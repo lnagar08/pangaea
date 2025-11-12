@@ -11,6 +11,7 @@ import AddPattern from "../pages/AddPattern.jsx";
 import EditPattern from "../pages/EditPattern.jsx";
 import Enquires from "../pages/Enquiries.jsx";
 import ViewEnquires from "../pages/ViewEnquiries.jsx";
+import ChangePassword from "../pages/ChangePassword.jsx";
 const Routes = () => {
   const { token } = useAuth();
 //console.log(token);
@@ -63,6 +64,10 @@ const Routes = () => {
         {
           path: "/admin/manage_enquiry/:enquirieid",
           element: <ViewEnquires />,
+        },
+        {
+          path: "/admin/change_password",
+          element: <ChangePassword />,
         },
         {
             path: "/admin/logout",

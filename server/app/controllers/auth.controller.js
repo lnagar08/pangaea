@@ -29,3 +29,35 @@ exports.auth = async (req, res) => {
         res.status(500).json({ error: 'Database error occurred while signing in!' });
     }
 };
+
+exports.changePassword = async (req, res) => {
+    const { oldpass, newpass, confpassword } = req.body;
+
+    try{
+        const decoded = jwt.verify(token, process.env.SECRET_KEY);
+        const user = await dbService.findById(decoded.id);
+
+        if (user.length > 0) {
+            const userData = user[0];
+            const match = bcrypt.compare(oldpass, userData.password);
+            if (match) {
+                const saltRounds = 10; // Recommended salt rounds
+                const hashedPassword = await bcrypt.hash(newpass, saltRounds);
+
+                const query = `UPDATE tbl_user SET password = '${hashedPassword}'
+                WHERE id = ${userData.id}`;
+
+                const userPassUpdate = await dbService.excuteQuery(query, []);
+
+                return res.status(200).json({message: 'Password changed successfully.' });
+
+            }else{
+                return res.status(400).json({ error: 'Old Password does not match.' });
+            }
+        }else{
+            return res.status(400).json({ error: 'Incorrect details' });
+        }
+    }catch(err){
+        res.status(500).json({ error: 'Database error occurred while signing in!' });
+    }
+};

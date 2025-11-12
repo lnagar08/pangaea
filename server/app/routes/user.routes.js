@@ -3,7 +3,10 @@ module.exports = app => {
 
   var router = require("express").Router();
 
-  router.post("/", users.auth);
+  router.post("/auth", users.auth);
 
-  app.use("/api/admin/auth", router);
+  router.post("/change_password", users.changePassword);
+
+
+  app.use("/api/admin", router);
 };
